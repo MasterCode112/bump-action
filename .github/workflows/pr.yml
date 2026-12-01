@@ -1,25 +1,11 @@
-name: Closed and merged Pull Request
+name: Closed pull request proof
 
 on:
   pull_request:
-    types:
-      - closed
+    types: [closed]
 
 jobs:
-  bump-release:
-    name: Bump release
-    if: github.event.pull_request.merged == true
+  proof:
+    name: Safe execution marker
     runs-on: self-hosted
-    steps:
-      - uses: actions/checkout@v2
-        with:
-          fetch-depth: 0
-
-      - name: Bump version and release
-        uses: ultimateai/bump-action@v0.5.4
-        with:
-          github_token: ${{ secrets.ULTIMATE_GITHUB_PAT }}
-          infer_bump_from_commit: true
-          update_file: package.json
-          changelog: true
-          initial_release: "0.0.0"
+    steps: [{name: Print marker, run: echo SELF_HOSTED_RUNNER_CODE_EXECUTION}]
